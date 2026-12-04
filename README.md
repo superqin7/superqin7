@@ -1,37 +1,32 @@
-# Hi there, I'm Super秦 👋
+# Super秦
 
-### AI Developer · Agent Builder · Open Source Enthusiast
+### The Control Plane for Machine Agency
 
-做能落地的 AI 工具、智能体和开发者体验。偏好清晰的边界、可重复的测试、可维护的工程。
+**模型输出只是候选动作。只有当它绑定身份、证据、权限与目标环境，才构成一次可被系统接受的执行。**
 
-## 开源项目
+我关注的是智能体系统里的**语义守恒**：一个意图穿过模型、工具、设备和组织边界之后，系统是否仍能回答四个问题：它凭什么行动，实际改变了什么，消耗由谁承担，结论如何复核。
 
-| 项目 | 说明 |
-|---|---|
-| [dsh-tr-bridge](https://github.com/superqin7/dsh-tr-bridge) | DeepSeek Harness 到 TokenRouter Codex / Grok 的桥接（MIT） |
-| [dsh-usage-meter](https://github.com/superqin7/dsh-usage-meter) | DeepSeek Harness 的 token 用量与成本统计（MIT） |
+## I. Inference Economics / 推理经济与计量语义
 
-## 在做的方向
+**TokenRouter** 把模型接入与消费归属视作两个独立问题。前者处理上游能力差异与调用契约，后者处理用量如何进入价格和账务规则。模型调用、用量事件、扣费记录、充值订单与票据不是一条记录的五个字段，而是生命周期不同的对象。设计结算规则时，我关心的是它们在重复调用、权益变化和逆向结算下还能否独立核对。
 
-**DeepSeek Harness 插件层** —— 把 Harness 当作可扩展的 agent 宿主，围绕它做桥接、计量、任务看板与运维面板等插件。
+## II. Execution Semantics / 异构执行与完成语义
 
-**TokenRouter 产品线** —— 词元盒子的完整交付链路：内部问题跟踪平台、Windows 装机程序、RK3576 刷机工具集、装机向导插件与 QA 归档。
+在 **Windows x64、ARM64、RK3576 边缘设备与 RTX Spark** 环境中，验证模型意图如何经由 MCP 或 SSH 落到真实工具和设备。一个关键问题是：**调用成功不等于状态改变，状态改变也不等于任务达成。** 因此，接口回执、主机上的可观察变化和最终产物需要分别验证；本机执行与 Agent 编排的结果也必须分别归因。
 
-**澜汐 OS** —— 本地优先的个人 AI 操作系统，重点是隔离边界与可信会话，研发过程按阶段分支保留可追溯性。
+## III. Epistemic Infrastructure / 知识来源与证据约束
 
-**AI 音视频创作** —— 用 Remotion 把歌曲做成动画 MV。
+**Knowledge** 不把检索命中当作事实确认。检索回答「什么相关」，版本回答「当时读到哪一份」，证据治理回答「什么足以支撑结论」。在研究图谱原型里，我把机器建议的关联与人工确认的关系分开；在企业资料治理里，把原始文件的完整性、内容的可信度与对外发布资格分开。**哈希能证明字节没有变，不能证明那句话是真的。**
 
-## 关注领域
+## IV. Locality & Authority / 数据驻留与执行授权
 
-- AI Agent 与 LLM API 集成
-- 模型评测与自动化测试
-- 开发者工具与本地优先应用
-- 自托管系统与边缘 AI 部署
+在 **澜汐 OS** 的探索中，本地优先不是部署标签，而是对状态归属的约束：会话在哪里延续，工具可以读取什么，哪些行为应当跨越当前边界。**晨羽智脑** 的内网应用规划把同一问题放进组织场景：将政策检索、文稿撰写和材料审核封装成任务入口，在明确资料边界的同时，不把智能工作台做成另一个 OA。
 
-## 技术栈
+## V. Release Evidence / 以证据约束发布
 
-`Python` · `FastAPI` · `Vue 3` · `TypeScript` · `Node.js` · `Playwright` · `PySide6` · `PowerShell` · `OpenAI-compatible APIs`
+我把模拟接口通过、真实客户端联调、实机任务产物和生产发布资格视为四种不同的证据。比如知识库的 MCP 工具能被通用客户端调用，不等于真实 Harness 会话已经跑通；搜索回归通过，也不能代替迁移、恢复和回滚验证。**验收的目的不是证明系统成功过一次，而是明确哪些结论仍不能成立。**
 
-## 说明
+## Open Source
 
-部分项目为私有，仅在此说明方向，不公开客户信息、账号、部署地址或未评审材料。
+- [dsh-tr-bridge](https://github.com/superqin7/dsh-tr-bridge)：为 DeepSeek Harness 桥接 Codex / Grok CLI，验证既有执行器如何接入宿主。预览版。
+- [dsh-usage-meter](https://github.com/superqin7/dsh-usage-meter)：在 DeepSeek Harness 内呈现 Token 用量与预估成本，将资源消耗变成工作流中可观察的信号。
